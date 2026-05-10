@@ -1,0 +1,13 @@
+---
+- name: Deploy Maven Web App to Tomcat
+  hosts: web
+  become: yes
+  tasks:
+    - name: Copy the built WAR file to Tomcat webapps directory
+      copy:
+        src: ../target/MavenAnsibleWebApp.war
+        dest: /opt/tomcat/webapps/MavenAnsibleWebApp.war
+        owner: tomcat
+        group: tomcat
+        mode: '0644'
+
